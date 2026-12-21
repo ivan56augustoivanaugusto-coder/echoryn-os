@@ -24,6 +24,14 @@ O catálogo demonstrativo contém referências a curtas abertos do projeto Blend
 
 Cada item do catálogo possui link para reprodução, página oficial do projeto e licença. Os links externos usam HTTPS e abrem em uma nova aba.
 
+## Catálogos públicos
+A página Descobrir reúne resultados ao vivo de provedores públicos:
+- **Anime:** Jikan/MyAnimeList
+- **Séries:** TVMaze
+- **Filmes:** Internet Archive
+
+Os provedores podem limitar o número de requisições ou a disponibilidade regional. O site mostra o estado da conexão e mantém o catálogo local quando necessário.
+
 ## Limitações da versão 0.1
 - Catálogo demonstrativo local, sem painel administrativo.
 - Sem autenticação, pagamento ou licença comercial implementados.

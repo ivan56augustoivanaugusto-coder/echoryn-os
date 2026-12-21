@@ -158,4 +158,189 @@
       out.appendChild(row);
     }
   }, false);
+
+  var discoveryCategory = "anime";
+  function setDiscoveryStatus(message) {
+    byId("discoveryStatus").innerHTML = "";
+    byId("discoveryStatus").appendChild(document.createTextNode(message));
+  }
+  function getDiscoveryUrl(category, query) {
+    var safeQuery = encodeURIComponent(query || "");
+    if (category === "series") {
+      return query ? "https://api.tvmaze.com/search/shows?q=" + safeQuery : "https://api.tvmaze.com/shows?page=0";
+    }
+    if (category === "movies") {
+      var archiveQuery = "mediatype:movies";
+      if (query) archiveQuery += " AND title:(" + query + ")";
+      return "https://archive.org/advancedsearch.php?q=" + encodeURIComponent(archiveQuery) + "&fl[]=identifier&fl[]=title&fl[]=description&rows=24&page=1&output=json";
+    }
+    return query
+      ? "https://api.jikan.moe/v4/anime?q=" + safeQuery + "&limit=24&order_by=popularity&sort=desc"
+      : "https://api.jikan.moe/v4/top/anime?limit=24";
+  }
+  function parseDiscoveryItems(category, responseText) {
+    var data, source, i, item, result = [];
+    try { data = JSON.parse(responseText); } catch (error) { return result; }
+    if (category === "anime") {
+      source = data.data || [];
+      for (i = 0; i < source.length; i++) {
+        item = source[i];
+        result.push({
+          title: item.title_english || item.title || "Anime",
+          summary: item.synopsis || "Informações completas no catálogo Jikan.",
+          image: item.images && item.images.jpg ? item.images.jpg.large_image_url : "",
+          url: item.url || "https://myanimelist.net/anime.php",
+          label: "Anime"
+        });
+      }
+    } else if (category === "series") {
+      source = Array.isArray(data) ? data : [];
+      for (i = 0; i < source.length; i++) {
+        item = source[i].show ? source[i].show : source[i];
+        result.push({
+          title: item.name || "Série",
+          summary: item.summary ? item.summary.replace(/<[^>]+>/g, "") : "Informações completas no catálogo TVMaze.",
+          image: item.image ? (item.image.medium || item.image.original || "") : "",
+          url: item.url || "https://www.tvmaze.com/",
+          label: "Série"
+        });
+      }
+    } else {
+      source = data.response && data.response.docs ? data.response.docs : [];
+      for (i = 0; i < source.length; i++) {
+        item = source[i];
+        result.push({
+          title: item.title || item.identifier || "Filme",
+          summary: Array.isArray(item.description) ? item.description.join(" ") : (item.description || "Ver detalhes e disponibilidade no Internet Archive."),
+          image: "https://archive.org/services/img/" + encodeURIComponent(item.identifier),
+          url: "https://archive.org/details/" + encodeURIComponent(item.identifier),
+          label: "Filme"
+        });
+      }
+    }
+    return result;
+  }
+  function renderDiscoveryItems(items) {
+    var grid = byId("discoveryGrid"), i, item, card, poster, img, mark, info, label, title, summary, link;
+    grid.innerHTML = "";
+    if (!items.length) {
+      setDiscoveryStatus("Nenhum título encontrado. Tente outro termo.");
+      return;
+    }
+    setDiscoveryStatus(items.length + " títulos encontrados.");
+    for (i = 0; i < items.length; i++) {
+      item = items[i];
+      card = make("a", "discovery-card");
+      card.href = item.url;
+      card.target = "_blank";
+      card.rel = "noopener";
+      card.style.webkitAnimationDelay = (i * 35) + "ms";
+      card.style.animationDelay = (i * 35) + "ms";
+      poster = make("div", "discovery-poster");
+      if (item.image) {
+        img = document.createElement("img");
+        img.src = item.image;
+        img.alt = item.title;
+        poster.appendChild(img);
+      } else {
+        mark = make("span", "", "▶");
+        poster.appendChild(mark);
+      }
+      info = make("div", "discovery-info");
+      label = make("small", "", item.label);
+      title = make("b", "", item.title);
+      summary = make("p", "", item.summary);
+      link = make("span", "provider-link", "Abrir fonte oficial →");
+      info.appendChild(label); info.appendChild(title); info.appendChild(summary); info.appendChild(link);
+      card.appendChild(poster); card.appendChild(info); grid.appendChild(card);
+    }
+  }
+  function fallbackDiscoveryItems(category) {
+    if (category === "series") {
+      return [
+        {title:"TVMaze", summary:"Catálogo público atualizado de séries, episódios e horários.", image:"", url:"https://www.tvmaze.com/shows", label:"Séries"},
+        {title:"Doctor Who", summary:"Série disponível no catálogo público da TVMaze.", image:"", url:"https://www.tvmaze.com/shows/210/doctor-who", label:"Série"},
+        {title:"The Office", summary:"Série disponível no catálogo público da TVMaze.", image:"", url:"https://www.tvmaze.com/shows/526/the-office", label:"Série"}
+      ];
+    }
+    if (category === "movies") {
+      return [
+        {title:"Internet Archive", summary:"Acervo público de filmes, clássicos e conteúdo autorizado.", image:"", url:"https://archive.org/details/movies", label:"Filmes"},
+        {title:"Big Buck Bunny", summary:"Curta aberto da Blender Foundation.", image:"", url:"https://archive.org/details/BigBuckBunny_328", label:"Filme"},
+        {title:"Sintel", summary:"Filme aberto do projeto Blender.", image:"", url:"https://durian.blender.org/", label:"Filme"},
+        {title:"Tears of Steel", summary:"Filme aberto do projeto Blender.", image:"", url:"https://mango.blender.org/", label:"Filme"}
+      ];
+    }
+    return [
+      {title:"Jikan / MyAnimeList", summary:"Catálogo público e atualizado de anime.", image:"", url:"https://myanimelist.net/anime.php", label:"Anime"},
+      {title:"Fullmetal Alchemist: Brotherhood", summary:"Anime disponível no catálogo público Jikan.", image:"", url:"https://myanimelist.net/anime/5114/Fullmetal_Alchemist__Brotherhood", label:"Anime"},
+      {title:"Cowboy Bebop", summary:"Anime disponível no catálogo público Jikan.", image:"", url:"https://myanimelist.net/anime/1/Cowboy_Bebop", label:"Anime"},
+      {title:"Spirited Away", summary:"Filme de anime disponível no catálogo público Jikan.", image:"", url:"https://myanimelist.net/anime/199/Spirited_Away", label:"Anime"}
+    ];
+  }
+  function showDiscoveryFallback(category) {
+    var items = fallbackDiscoveryItems(category);
+    renderDiscoveryItems(items);
+    setDiscoveryStatus("Catálogo demonstrativo aberto; a conexão ao catálogo ao vivo não está disponível.");
+  }
+  function loadDiscovery(category, query) {
+    var request = new XMLHttpRequest(), cacheKey = "echoryn-discovery-" + category + "-" + (query || "");
+    discoveryCategory = category;
+    setDiscoveryStatus(query ? "Buscando..." : "Carregando catálogo...");
+    try {
+      var cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        var cachedTime = parseInt(localStorage.getItem(cacheKey + "-time"), 10) || 0;
+        if (new Date().getTime() - cachedTime < 3600000) {
+          renderDiscoveryItems(JSON.parse(cached));
+        }
+      }
+    } catch (cacheError) {}
+    request.open("GET", getDiscoveryUrl(category, query), true);
+    request.onreadystatechange = function () {
+      if (request.readyState !== 4) return;
+      if (request.status < 200 || request.status >= 300) {
+        showDiscoveryFallback(category);
+        return;
+      }
+      var items = parseDiscoveryItems(category, request.responseText);
+      if (!items.length) {
+        showDiscoveryFallback(category);
+        return;
+      }
+      renderDiscoveryItems(items);
+      try {
+        localStorage.setItem(cacheKey, JSON.stringify(items));
+        localStorage.setItem(cacheKey + "-time", String(new Date().getTime()));
+      } catch (cacheError) {}
+    };
+    request.onerror = function () {
+      showDiscoveryFallback(category);
+    };
+    request.timeout = 15000;
+    request.ontimeout = request.onerror;
+    request.send(null);
+  }
+  var discoveryTabs = byId("discoveryTabs").querySelectorAll("button"), discoveryTabIndex;
+  for (discoveryTabIndex = 0; discoveryTabIndex < discoveryTabs.length; discoveryTabIndex++) {
+    discoveryTabs[discoveryTabIndex].addEventListener("click", function () {
+      var j;
+      discoveryCategory = this.getAttribute("data-discovery");
+      for (j = 0; j < discoveryTabs.length; j++) discoveryTabs[j].className = "filter-chip";
+      this.className = "filter-chip selected";
+      byId("discoverySearch").value = "";
+      loadDiscovery(discoveryCategory, "");
+    }, false);
+  }
+  byId("discoverySearchButton").addEventListener("click", function () {
+    loadDiscovery(discoveryCategory, byId("discoverySearch").value.replace(/^\s+|\s+$/g, ""));
+  }, false);
+  byId("discoverySearch").addEventListener("keydown", function (event) {
+    event = event || window.event;
+    if ((event.keyCode || event.which) === 13) {
+      if (event.preventDefault) event.preventDefault();
+      loadDiscovery(discoveryCategory, this.value.replace(/^\s+|\s+$/g, ""));
+    }
+  }, false);
+  loadDiscovery("anime", "");
 }());

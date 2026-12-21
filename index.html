@@ -49,6 +49,27 @@
         <p class="empty-note" id="movieEmpty">O catálogo está pronto para receber fontes legais de conteúdo.</p>
       </section>
 
+      <section class="page" id="page-discover">
+        <div class="discovery-hero">
+          <span class="eyebrow">CATÁLOGOS EM TEMPO REAL</span>
+          <h1>Descubra algo<br><span>inesquecível.</span></h1>
+          <p>Filmes, séries e anime de fontes públicas com atualização pela internet.</p>
+          <div class="discovery-search">
+            <input type="search" id="discoverySearch" placeholder="Buscar títulos..." autocomplete="off">
+            <button type="button" id="discoverySearchButton">Buscar</button>
+          </div>
+          <div class="discovery-orbit orbit-a"></div>
+          <div class="discovery-orbit orbit-b"></div>
+        </div>
+        <div class="filter-row discovery-tabs" id="discoveryTabs">
+          <button type="button" class="filter-chip selected" data-discovery="anime">Anime</button>
+          <button type="button" class="filter-chip" data-discovery="series">Séries</button>
+          <button type="button" class="filter-chip" data-discovery="movies">Filmes</button>
+        </div>
+        <div class="discovery-status" id="discoveryStatus">Carregando anime popular...</div>
+        <div class="discovery-grid" id="discoveryGrid"></div>
+      </section>
+
       <section class="page" id="page-videos">
         <div class="page-intro"><span class="eyebrow">WATCH</span><h1>Vídeos</h1><p>Abra um vídeo por endereço ou use uma fonte compatível com o navegador.</p></div>
         <div class="panel">
@@ -121,6 +142,7 @@
     <nav class="bottom-nav" aria-label="Navegação principal">
       <button class="nav-item active" data-page="home"><span>&#8962;</span><small>Início</small></button>
       <button class="nav-item" data-page="cinema"><span>&#127916;</span><small>Cinema</small></button>
+      <button class="nav-item" data-page="discover"><span>&#128302;</span><small>Descobrir</small></button>
       <button class="nav-item" data-page="music"><span>&#9835;</span><small>Música</small></button>
       <button class="nav-item" data-page="files"><span>&#128193;</span><small>Arquivos</small></button>
       <button class="nav-item" data-page="browser"><span>&#9678;</span><small>Web</small></button>

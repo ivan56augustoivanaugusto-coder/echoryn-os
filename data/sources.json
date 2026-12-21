@@ -3,5 +3,25 @@
   "video_formats": [
     "MP4 H.264"
   ],
-  "notes": "Validar URLs e licenças antes de publicar catálogos."
+  "providers": [
+    {
+      "name": "Jikan",
+      "category": "anime",
+      "api": "https://api.jikan.moe/v4",
+      "attribution": "MyAnimeList"
+    },
+    {
+      "name": "TVMaze",
+      "category": "series",
+      "api": "https://api.tvmaze.com",
+      "attribution": "TVMaze"
+    },
+    {
+      "name": "Internet Archive",
+      "category": "movies",
+      "api": "https://archive.org/advancedsearch.php",
+      "attribution": "Internet Archive"
+    }
+  ],
+  "notes": "Catálogos retornam metadados e links oficiais. A reprodução depende da licença e da disponibilidade de cada fonte."
 }
