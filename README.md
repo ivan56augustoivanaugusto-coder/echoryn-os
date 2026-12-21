@@ -3,6 +3,8 @@
 Portal web de entretenimento com interface premium e compatibilidade progressiva.
 
 ## Como testar
+**Acessar online:** https://ivan56augustoivanaugusto-coder.github.io/echoryn-os/
+
 1. Hospede os arquivos em um servidor HTTPS estático (ou use um servidor local).
 2. Abra `index.html` no navegador.
 3. Para iPad mini 1, publique em HTTPS e abra no Safari.
@@ -19,6 +21,8 @@ O GitHub Pages está configurado para publicar a branch `main` a partir da pasta
 
 ## Conteúdo
 O catálogo demonstrativo contém referências a curtas abertos do projeto Blender. Verifique a disponibilidade, a licença e as condições atuais da fonte antes de distribuir comercialmente.
+
+Cada item do catálogo possui link para reprodução, página oficial do projeto e licença. Os links externos usam HTTPS e abrem em uma nova aba.
 
 ## Limitações da versão 0.1
 - Catálogo demonstrativo local, sem painel administrativo.

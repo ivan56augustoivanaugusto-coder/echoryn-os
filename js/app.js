@@ -54,4 +54,28 @@
     if (!/^https?:\/\//i.test(url)) { alert("Digite um endereço começando com http:// ou https://."); return; }
     window.open(url, "_blank");
   }, false);
+
+  var projectUrl = byId("mobileProjectUrl").value;
+  var mobileProjectLink = byId("mobileProjectLink");
+  if (window.location && /^https?:\/\//i.test(window.location.href) && window.location.hostname.indexOf("github.io") !== -1) {
+    projectUrl = window.location.href;
+    byId("mobileProjectUrl").value = projectUrl;
+    mobileProjectLink.href = projectUrl;
+  }
+
+  byId("shareProjectLink").addEventListener("click", function () {
+    var urlField = byId("mobileProjectUrl");
+    urlField.focus();
+    if (urlField.select) urlField.select();
+    if (navigator.share) {
+      navigator.share({ title: "ECHORYN OS", text: "Abrir ECHORYN OS", url: projectUrl });
+      return;
+    }
+    if (document.execCommand) {
+      try {
+        if (document.execCommand("copy")) { alert("Endereço copiado."); return; }
+      } catch (e) {}
+    }
+    window.location.href = "mailto:?subject=ECHORYN%20OS&body=" + encodeURIComponent(projectUrl);
+  }, false);
 }());

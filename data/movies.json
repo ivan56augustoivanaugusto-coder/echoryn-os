@@ -4,6 +4,8 @@
     "type": "short",
     "desc": "Curta de animação disponibilizado sob licença Creative Commons.",
     "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "source_url": "https://peach.blender.org/",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
     "license": "Creative Commons Attribution 3.0",
     "source": "Blender Open Movie"
   },
@@ -12,6 +14,8 @@
     "type": "short",
     "desc": "Curta de animação do projeto Blender Open Movie.",
     "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+    "source_url": "https://durian.blender.org/",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
     "license": "Creative Commons Attribution 3.0",
     "source": "Blender Open Movie"
   },
@@ -20,6 +24,8 @@
     "type": "short",
     "desc": "Filme aberto do projeto Blender, sujeito à disponibilidade da fonte.",
     "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    "source_url": "https://mango.blender.org/",
+    "license_url": "https://creativecommons.org/licenses/by/3.0/",
     "license": "Creative Commons Attribution 3.0",
     "source": "Blender Open Movie"
   }

@@ -9,7 +9,7 @@
   var movieData = [];
   var currentFilter = "all";
   function renderMovies() {
-    var grid = byId("movieGrid"), i, item, card, art, title, desc, button;
+    var grid = byId("movieGrid"), i, item, card, art, title, desc, button, links, sourceLink, licenseLink;
     grid.innerHTML = "";
     for (i = 0; i < movieData.length; i++) {
       item = movieData[i];
@@ -23,7 +23,22 @@
       button.setAttribute("data-video-url", item.url);
       button.style.padding = "9px 12px";
       button.style.fontSize = "11px";
-      card.appendChild(art); card.appendChild(title); card.appendChild(desc); card.appendChild(button);
+      links = make("div", "media-links");
+      if (item.source_url) {
+        sourceLink = make("a", "", "Fonte oficial");
+        sourceLink.href = item.source_url;
+        sourceLink.target = "_blank";
+        sourceLink.rel = "noopener";
+        links.appendChild(sourceLink);
+      }
+      if (item.license_url) {
+        licenseLink = make("a", "", "Licença");
+        licenseLink.href = item.license_url;
+        licenseLink.target = "_blank";
+        licenseLink.rel = "noopener";
+        links.appendChild(licenseLink);
+      }
+      card.appendChild(art); card.appendChild(title); card.appendChild(desc); card.appendChild(button); card.appendChild(links);
       grid.appendChild(card);
     }
     byId("movieEmpty").style.display = grid.children.length ? "none" : "block";
