@@ -1,0 +1,26 @@
+[
+  {
+    "title": "Big Buck Bunny",
+    "type": "short",
+    "desc": "Curta de animação disponibilizado sob licença Creative Commons.",
+    "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    "license": "Creative Commons Attribution 3.0",
+    "source": "Blender Open Movie"
+  },
+  {
+    "title": "Sintel",
+    "type": "short",
+    "desc": "Curta de animação do projeto Blender Open Movie.",
+    "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+    "license": "Creative Commons Attribution 3.0",
+    "source": "Blender Open Movie"
+  },
+  {
+    "title": "Tears of Steel",
+    "type": "short",
+    "desc": "Filme aberto do projeto Blender, sujeito à disponibilidade da fonte.",
+    "url": "https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    "license": "Creative Commons Attribution 3.0",
+    "source": "Blender Open Movie"
+  }
+]

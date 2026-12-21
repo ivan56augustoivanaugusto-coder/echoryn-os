@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="ECHORYN OS">
+  <meta name="theme-color" content="#080d18">
+  <title>ECHORYN OS</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/icon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/legacy.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" data-page="home" aria-label="ECHORYN OS início">
+        <span class="brand-mark">E</span>
+        <span><strong>ECHORYN</strong><small>ENTERTAINMENT OS</small></span>
+      </a>
+      <button class="icon-button" id="settingsShortcut" aria-label="Configurações">&#9881;</button>
+    </header>
+
+    <main id="appMain">
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="eyebrow">SUA CENTRAL DE ENTRETENIMENTO</div>
+          <h1>Seu mundo.<br><span>Em um só lugar.</span></h1>
+          <p>Filmes, vídeos, música e arquivos em uma experiência leve e elegante.</p>
+          <button class="primary-button" data-page="cinema">Explorar cinema <span>&#8594;</span></button>
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">ACESSO RÁPIDO</span><h2>Continue por aqui</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card card-cinema" data-page="cinema"><span class="tile-icon">&#127916;</span><b>Cinema</b><small>Filmes e coleções</small></button>
+          <button class="quick-card card-video" data-page="videos"><span class="tile-icon">&#9654;</span><b>Vídeos</b><small>Fontes compatíveis</small></button>
+          <button class="quick-card card-music" data-page="music"><span class="tile-icon">&#9835;</span><b>Música</b><small>Seu som, do seu jeito</small></button>
+          <button class="quick-card card-files" data-page="files"><span class="tile-icon">&#128193;</span><b>Arquivos</b><small>Mídia neste aparelho</small></button>
+        </div>
+        <div class="notice"><span class="notice-dot"></span><div><b>Feito para funcionar leve</b><p>Esta versão usa tecnologias simples para ampliar a compatibilidade com navegadores antigos.</p></div></div>
+      </section>
+
+      <section class="page" id="page-cinema">
+        <div class="page-intro"><span class="eyebrow">ECHORYN COLLECTION</span><h1>Cinema</h1><p>Descubra filmes, curtas e conteúdos de fontes autorizadas.</p></div>
+        <div class="filter-row"><button class="filter-chip selected" data-filter="all">Todos</button><button class="filter-chip" data-filter="film">Filmes</button><button class="filter-chip" data-filter="short">Curtas</button></div>
+        <div class="media-grid" id="movieGrid"></div>
+        <p class="empty-note" id="movieEmpty">O catálogo está pronto para receber fontes legais de conteúdo.</p>
+      </section>
+
+      <section class="page" id="page-videos">
+        <div class="page-intro"><span class="eyebrow">WATCH</span><h1>Vídeos</h1><p>Abra um vídeo por endereço ou use uma fonte compatível com o navegador.</p></div>
+        <div class="panel">
+          <label for="videoUrl">Endereço do vídeo</label>
+          <input type="url" id="videoUrl" placeholder="https://exemplo.com/video.mp4">
+          <button class="primary-button full" id="playVideo">Reproduzir vídeo</button>
+          <p class="help-text">Use links diretos para arquivos de vídeo ou páginas que permitam incorporação. Alguns serviços podem bloquear reprodução em navegadores antigos.</p>
+        </div>
+        <div class="player-wrap" id="videoWrap">
+          <video id="videoPlayer" controls="controls" playsinline="playsinline" preload="metadata"></video>
+          <div class="player-placeholder" id="videoPlaceholder"><span>&#9654;</span><b>Seu próximo vídeo começa aqui</b><small>Insira um endereço compatível acima.</small></div>
+        </div>
+        <div class="panel compact"><b>YouTube e serviços externos</b><p>Use o site oficial do serviço no navegador. A reprodução incorporada depende das regras e da compatibilidade de cada plataforma.</p><a href="https://m.youtube.com/" target="_blank" rel="noopener">Abrir YouTube móvel &#8599;</a></div>
+      </section>
+
+      <section class="page" id="page-music">
+        <div class="page-intro"><span class="eyebrow">SOUND ROOM</span><h1>Música</h1><p>Toque seus arquivos de áudio locais.</p></div>
+        <div class="music-card">
+          <div class="album-art"><span>&#9835;</span><i></i></div>
+          <div class="track-info"><small>ECHORYN PLAYER</small><b id="trackName">Nenhuma faixa selecionada</b><span id="trackStatus">Adicione uma música para começar</span></div>
+          <audio id="audioPlayer" controls="controls" preload="metadata"></audio>
+        </div>
+        <div class="panel">
+          <label for="audioFiles">Escolher músicas</label>
+          <input type="file" id="audioFiles" accept="audio/*" multiple="multiple">
+          <p class="help-text">A seleção de arquivos depende do suporte do navegador. MP3 costuma oferecer a melhor compatibilidade.</p>
+        </div>
+        <ul class="track-list" id="trackList"></ul>
+      </section>
+
+      <section class="page" id="page-files">
+        <div class="page-intro"><span class="eyebrow">YOUR LIBRARY</span><h1>Arquivos</h1><p>Abra fotos, vídeos e documentos que o navegador permitir selecionar.</p></div>
+        <div class="panel">
+          <label for="localFiles">Selecionar arquivos do aparelho</label>
+          <input type="file" id="localFiles" multiple="multiple">
+          <p class="help-text">Por segurança, o site só acessa os arquivos que você selecionar. Ele não pode explorar livremente o armazenamento do iPad.</p>
+        </div>
+        <div id="fileResults" class="file-results"><div class="empty-state">Seus arquivos selecionados aparecerão aqui.</div></div>
+      </section>
+
+      <section class="page" id="page-browser">
+        <div class="page-intro"><span class="eyebrow">DISCOVER</span><h1>Navegador</h1><p>Atalhos para serviços e páginas úteis.</p></div>
+        <div class="panel"><label for="siteUrl">Endereço da página</label><input type="url" id="siteUrl" placeholder="https://site.com"><button class="primary-button full" id="openSite">Abrir endereço</button><p class="help-text">O endereço será aberto em outra aba. Alguns sites modernos não funcionam no iOS 9.</p></div>
+        <div class="link-grid">
+          <a href="https://m.youtube.com/" target="_blank" rel="noopener">YouTube móvel <span>&#8599;</span></a>
+          <a href="https://archive.org/" target="_blank" rel="noopener">Internet Archive <span>&#8599;</span></a>
+          <a href="https://bandcamp.com/" target="_blank" rel="noopener">Bandcamp <span>&#8599;</span></a>
+          <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons <span>&#8599;</span></a>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-intro"><span class="eyebrow">PERSONALIZE</span><h1>Configurações</h1><p>Ajuste sua experiência.</p></div>
+        <div class="settings-list">
+          <div class="setting-row"><div><b>Interface compacta</b><small>Reduz espaçamentos para telas menores.</small></div><label class="switch"><input type="checkbox" id="compactMode"><span></span></label></div>
+          <div class="setting-row"><div><b>Movimento reduzido</b><small>Desativa animações decorativas.</small></div><label class="switch"><input type="checkbox" id="reducedMotion"><span></span></label></div>
+          <div class="setting-row"><div><b>Sobre o ECHORYN OS</b><small>Versão 0.1.0 · Protótipo experimental</small></div><span class="version-pill">0.1.0</span></div>
+        </div>
+        <div class="notice"><span class="notice-dot"></span><div><b>Privacidade</b><p>Esta versão não possui conta, rastreamento ou anúncios próprios. Arquivos selecionados são tratados localmente no navegador.</p></div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-page="home"><span>&#8962;</span><small>Início</small></button>
+      <button class="nav-item" data-page="cinema"><span>&#127916;</span><small>Cinema</small></button>
+      <button class="nav-item" data-page="music"><span>&#9835;</span><small>Música</small></button>
+      <button class="nav-item" data-page="files"><span>&#128193;</span><small>Arquivos</small></button>
+      <button class="nav-item" data-page="browser"><span>&#9678;</span><small>Web</small></button>
+    </nav>
+  </div>
+  <script src="js/compatibility.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/media.js"></script>
+</body>
+</html>

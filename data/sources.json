@@ -1,0 +1,7 @@
+{
+  "policy": "Somente fontes autorizadas e compatíveis com o navegador.",
+  "video_formats": [
+    "MP4 H.264"
+  ],
+  "notes": "Validar URLs e licenças antes de publicar catálogos."
+}

@@ -1,0 +1,6 @@
+/* Ajustes conservadores para Safari antigo / iOS 9. */
+button,input,a{ -webkit-tap-highlight-color:transparent; }
+button{font-family:Arial,sans-serif}
+.bottom-nav{background:#080d18}
+.hero{background:#14243a}
+@media screen and (max-width:600px){.bottom-nav{padding-left:4px;padding-right:4px}.nav-item{min-width:0}}
